@@ -1,0 +1,72 @@
+{
+  "version": 4,
+  "updated_at": "2026-12-12T16:00:00+08:00",
+  "authorized": "policy baseline: proposal-only mode with strict dry-run lock until DSR passes",
+  "note": "严格门禁基线（mode=proposal_only / enabled=false / min_dsr_prob=0.95 / verdicts=[skill] / max_per_day=1 / max_param_changes=3 / max_evidence_age_days=8）。理由：DSR 评估 N=29、夏普门槛 2.217、最高观测夏普 2.022、gap -0.195（未通过），因此锁定自动应用通道仅作提案留痕；可改参数白名单以 ops/change.py BOUNDS 为唯一真源；hard_locks.dry_run 与实盘配置必须同时为 true。",
+  "autoapply": {
+    "enabled": false,
+    "mode": "proposal_only",
+    "max_per_day": 1,
+    "max_param_changes": 3,
+    "evidence_kinds": [
+      "calib_blend",
+      "param_eval"
+    ],
+    "evidence_verdicts": [
+      "skill"
+    ],
+    "min_dsr_prob": 0.95,
+    "no_widen": true,
+    "max_evidence_age_days": 8,
+    "min_global_windows": 100
+  },
+  "evidence_gate": {
+    "tighten_max_step": 5,
+    "tighten_ttl_hours": 12
+  },
+  "farm": {
+    "wake_mode": "local",
+    "weekly_full_run": true,
+    "wake_target": "",
+    "wake_key": "",
+    "wake_flag": "/root/worker-run/farm-now",
+    "max_wait_minutes": 110
+  },
+  "opbus": {
+    "rate_max_per_hour": 24,
+    "rate_min_gap_sec": 15
+  },
+  "proposal": {
+    "hermes_can_submit": true,
+    "max_per_day": 3
+  },
+  "hard_locks": {
+    "dry_run": true,
+    "ai_forbidden_verbs": [
+      "change.param",
+      "change.strategy",
+      "whitelist",
+      "halt.reset"
+    ],
+    "always_human_only_verbs": [
+      "change.strategy",
+      "whitelist",
+      "halt.reset"
+    ],
+    "forbidden_params": [
+      "dry_run",
+      "stake_amount",
+      "pairs",
+      "strategy",
+      "active_strategy",
+      "timeframe",
+      "BOUNDS",
+      "HALT_RESET_FLAG",
+      "PAUSE_FLAG",
+      "RISK_STATE_PATH",
+      "LEDGER_PATH",
+      "dry_run_wallet",
+      "max_open_trades"
+    ]
+  }
+}
